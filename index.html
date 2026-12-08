@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم العباقرة</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f4f7ff;
+  color: #25314b;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(120deg, #4169e1, #805ad5);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.logo { font-size: 25px; font-weight: bold; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; }
+nav button {
+  border: 0; border-radius: 20px; padding: 10px 15px;
+  background: #ffffff30; color: white; cursor: pointer;
+}
+nav button:hover, nav button.active {
+  background: white; color: #4169e1;
+}
+main { max-width: 1000px; margin: auto; padding: 25px 16px; }
+.page { display: block; }
+.hidden { display: none; }
+.hero {
+  background: white; border-radius: 24px; padding: 30px;
+  display: grid; grid-template-columns: 1.4fr .8fr;
+  gap: 20px; align-items: center;
+}
+.hero h1 { font-size: 35px; }
+.hero p { color: #5b6680; font-size: 18px; }
+.art {
+  font-size: 70px; text-align: center; background: #fff4d7;
+  border-radius: 20px; padding: 20px;
+}
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px; margin-top: 20px;
+}
+.card, .panel {
+  background: white; border-radius: 20px; padding: 22px;
+  box-shadow: 0 5px 20px #26345b0d;
+}
+.emoji { font-size: 45px; }
+.btn, .option {
+  border: 0; border-radius: 12px; padding: 12px 18px;
+  background: #4169e1; color: white; font-weight: bold; cursor: pointer;
+}
+.option { background: #edf1ff; color: #304caa; }
+.option:hover { background: #dce5ff; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.question { font-size: 22px; font-weight: bold; margin: 16px 0; }
+.feedback { min-height: 30px; font-weight: bold; margin: 12px 0; }
+.score {
+  display: inline-block; background: #fff2ce;
+  padding: 8px 14px; border-radius: 12px;
+}
+footer { text-align: center; padding: 24px; color: #65718b; }
+@media(max-width:650px) {
+  header { justify-content: center; text-align: center; }
+  .hero { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌟 عالم العباقرة</div>
+  <nav>
+    <button class="active" data-page="home">الرئيسية</button>
+    <button data-page="arabic">اللغة العربية</button>
+    <button data-page="math">الرياضيات</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page">
+  <div class="hero">
+    <div>
+      <h1>أهلاً بك في عالم العباقرة! 🎓</h1>
+      <p>تعلّم اللغة العربية والرياضيات بطريقة ممتعة ومسلية.</p>
+      <div class="actions">
+        <button class="btn" onclick="showPage('arabic')">ابدأ اللغة العربية</button>
+        <button class="btn" onclick="showPage('math')">ابدأ الرياضيات</button>
+      </div>
+    </div>
+    <div class="art">📚 ✏️ 🔢</div>
+  </div>
+  <h2>ماذا سنتعلم اليوم؟</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="emoji">🔤</div>
+      <h2>اللغة العربية</h2>
+      <p>الحروف والكلمات والقراءة والإملاء.</p>
+      <button class="btn" onclick="showPage('arabic')">ادخل المادة</button>
+    </article>
+    <article class="card">
+      <div class="emoji">➗</div>
+      <h2>الرياضيات</h2>
+      <p>الجمع والطرح والضرب والقسمة.</p>
+      <button class="btn" onclick="showPage('math')">ادخل المادة</button>
+    </article>
+  </div>
+</section>
+
+<section id="arabic" class="page hidden">
+  <div class="panel">
+    <div class="emoji">🔤</div>
+    <h1>اللغة العربية</h1>
+    <p>تعلّم الحروف والكلمات ومعانيها.</p>
+    <button class="btn" onclick="startQuiz('arabic')">ابدأ اختبار اللغة العربية</button>
+  </div>
+</section>
+
+<section id="math" class="page hidden">
+  <div class="panel">
+    <div class="emoji">🔢</div>
+    <h1>الرياضيات</h1>
+    <p>تعلّم العمليات الحسابية والمسائل.</p>
+    <button class="btn" onclick="startQuiz('math')">ابدأ اختبار الرياضيات</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="score">⭐ نقاطك: <span id="score">0</span></div>
+  <h2 id="quizTitle">الاختبار</h2>
+  <div class="question" id="question"></div>
+  <div class="actions" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="btn" id="next" onclick="nextQuestion()" disabled>السؤال التالي</button>
+</section>
+</main>
+<footer>🌟 عالم العباقرة — تعلّم كل يوم شيئاً جديداً!</footer>
+
+<script>
+const data = {
+  arabic: [
+    {q:'ما أول حرف في كلمة أسد؟',a:['أ','س','د'],c:'أ'},
+    {q:'ما جمع كلمة كتاب؟',a:['كتب','كاتب','مكتبة'],c:'كتب'},
+    {q:'أي كلمة اسم حيوان؟',a:['قلم','قطة','باب'],c:'قطة'}
+  ],
+  math: [
+    {q:'كم يساوي 5 + 3؟',a:['7','8','9'],c:'8'},
+    {q:'كم يساوي 9 - 4؟',a:['4','5','6'],c:'5'},
+    {q:'كم يساوي 3 × 4؟',a:['7','12','14'],c:'12'},
+    {q:'كم يساوي 20 ÷ 5؟',a:['4','5','6'],c:'4'}
+  ]
+};
+
+let list = [];
+let pos = 0;
+let points = 0;
+let done = false;
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>
+    b.classList.toggle('active',b.dataset.page===id)
+  );
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('nav button').forEach(b=>
+  b.addEventListener('click',()=>showPage(b.dataset.page))
+);
+
+function startQuiz(subject) {
+  list=data[subject];
+  pos=0;
+  points=0;
+  document.getElementById('score').textContent=points;
+  document.getElementById('quizTitle').textContent=
+    subject==='math'?'اختبار الرياضيات':'اختبار اللغة العربية';
+  document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+
+function render() {
+  done=false;
+  let item=list[pos];
+  document.getElementById('question').textContent=
+    (pos+1)+' / '+list.length+' — '+item.q;
+  document.getElementById('feedback').textContent='';
+  let next=document.getElementById('next');
+  next.disabled=true;
+  next.textContent='السؤال التالي';
+  next.onclick=nextQuestion;
+  let box=document.getElementById('answers');
+  box.innerHTML='';
+  item.a.forEach(v=>{
+    let b=document.createElement('button');
+    b.className='option';
+    b.textContent=v;
+    b.onclick=()=>answer(v);
+    box.appendChild(b);
+  });
+}
+
+function answer(v) {
+  if(done)return;
+  done=true;
+  let item=list[pos];
+  if(v===item.c) {
+    points++;
+    document.getElementById('feedback').textContent='أحسنت! إجابة صحيحة 🎉';
+  } else {
+    document.getElementById('feedback').textContent='حاول مرة أخرى! الإجابة الصحيحة: '+item.c;
+  }
+  document.getElementById('score').textContent=points;
+  document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);
+  document.getElementById('next').disabled=false;
+}
+
+function nextQuestion() {
+  if(!done)return;
+  pos++;
+  if(pos<list.length) {
+    render();
+    return;
+  }
+  document.getElementById('question').textContent=
+    'انتهى الاختبار! نتيجتك '+points+' من '+list.length+' ⭐';
+  document.getElementById('answers').innerHTML='';
+  document.getElementById('feedback').textContent=
+    points===list.length?'ممتاز! علامة كاملة!':'أحسنت على المحاولة، واصل التدريب!';
+  let b=document.getElementById('next');
+  b.textContent='العودة للرئيسية';
+  b.disabled=false;
+  b.onclick=()=>showPage('home');
+}
+</script>
+</body>
+</html>
